@@ -510,6 +510,16 @@
     .tour-form h3{font-size:1.15rem;margin:0}.tour-form p{margin:0}.tour-form .inquiry-fields{gap:12px}.tour-form .tour-submit{display:flex;gap:8px;flex-wrap:wrap}
     .tour-empty{padding:18px;border:1px dashed var(--border-subtle);border-radius:10px;color:var(--text-muted)}
     @media(max-width:640px){.tour-filters{grid-template-columns:1fr}.tour-event{grid-template-columns:65px 1fr}.tour-date{padding:15px 5px}.tour-date .day{font-size:1.65rem}.tour-body{padding:11px}.tour-details{grid-template-columns:1fr}.tour-time{display:flex;justify-content:space-between;align-items:center;gap:8px}.tour-time span{margin:0}.tour-head .pill-btn{width:100%;text-align:center;box-sizing:border-box}}
+
+    .map-search-form{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0 8px}
+    .map-search-form label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:var(--text-muted)}
+    .map-search-form .map-query{flex:1 1 240px}
+    .map-search-form input,.map-search-form select{width:100%;padding:10px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-card);color:var(--text-main);font:inherit;min-width:0;box-sizing:border-box}
+    .map-search-results{display:grid;gap:6px;max-height:240px;overflow:auto;margin:8px 0}
+    .map-search-result{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border-subtle);border-radius:8px}
+    .map-search-result strong{display:block;font-size:.88rem}.map-search-result small{color:var(--text-muted)}
+    .map-search-result .map-result-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .map-search-form .pill-btn:disabled{opacity:.55;cursor:wait}
 </style>
 </head>
 
@@ -688,6 +698,16 @@
             </label>
           </div>
         </div>
+
+
+        <form id="map-search-form" class="map-search-form" role="search" aria-label="Search the fishing map">
+          <label class="map-query">Find a location<input id="map-query" type="search" maxlength="80" minlength="3" required placeholder="Cave Run, Scott Creek, Morehead…" autocomplete="off"></label>
+          <label>Category<select id="map-search-type"><option value="all">All locations</option><option value="lake">Lakes</option><option value="ramp">Boat ramps &amp; marinas</option><option value="town">Towns</option><option value="sponsor">Local sponsors</option></select></label>
+          <button class="pill-btn primary" id="map-search-btn" type="submit">Search map</button>
+          <button class="pill-btn" id="map-search-clear" type="button">Clear</button>
+        </form>
+        <div id="map-search-feedback" role="status" class="subtitle">Search Kentucky and nearby waters. Map locations may be incomplete; confirm access before traveling.</div>
+        <div id="map-search-results" class="map-search-results" aria-label="Map search results"></div>
 
         <div style="margin-top:10px;">
           <div id="map"></div>
@@ -1038,6 +1058,7 @@ out center tags;
 
       const bounds = map.getBounds();
       const ramps = await fetchRampsInBounds(bounds, rampsAbort.signal);
+      searchableRamps=ramps;
 
       clearRampPins();
       rampsLayer = L.layerGroup().addTo(map);
@@ -1056,7 +1077,7 @@ out center tags;
 
 
         marker.bindPopup(`
-          <div style="font-weight:1000; margin-bottom:4px;">${safeText(r.name)}</div>
+          <div style="font-weight:1000; margin-bottom:4px;">${escapeSponsorText(r.name)}</div>
           <div style="font-size:12px; opacity:0.85;">
             Lat: ${r.lat.toFixed(6)}<br/>
             Lon: ${r.lon.toFixed(6)}
@@ -1068,7 +1089,7 @@ out center tags;
           </div>
         `);
 
-        marker.bindTooltip(safeText(r.name), { direction: "top", offset: [0, -8] });
+        marker.bindTooltip(escapeSponsorText(r.name), { direction: "top", offset: [0, -8] });
       });
     }
 
@@ -1261,6 +1282,121 @@ out center tags;
     function setMapStatus(text) {
       const el = document.getElementById("map-status");
       if (el) el.textContent = text;
+    }
+
+
+    // =========================
+    // MAP LOCATION SEARCH
+    // =========================
+    let mapSearchLayer=null, searchableRamps=[], mapSearchCache=new Map(), searchRequest=null, lastMapSearch=0;
+    const mapKey=value=>String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const mapCoordinates=(lat,lon)=>lat!==null&&lat!==undefined&&lat!==""&&lon!==null&&lon!==undefined&&lon!==""&&Number.isFinite(Number(lat))&&Number.isFinite(Number(lon))&&Math.abs(Number(lat))<=90&&Math.abs(Number(lon))<=180;
+    const mapTypeLabel=k=>({lake:"Lake",ramp:"Boat ramp",marina:"Marina",town:"Town",sponsor:"Paid sponsor"}[k]||"Mapped location");
+    function mapResult(id,name,type,lat,lon,detail=""){
+      if(!name||!mapCoordinates(lat,lon))return null;
+      return {id:String(id),name:String(name),type,lat:Number(lat),lon:Number(lon),detail:String(detail||"")};
+    }
+    function localMapMatches(query,category){
+      let key=mapKey(query);
+      const ok=(r)=>r&&(category==="all"||category===r.type||(category==="ramp"&&r.type==="marina"))&&mapKey(r.name+" "+r.detail).includes(key);
+      const lakes=(window.lastLakeData||[]).map(l=>mapResult(l.project,l.project+" Lake","lake",l.lat??l.latitude,l.lon??l.lng??l.longitude,l.basin));
+      const ramps=searchableRamps.map(r=>mapResult(r.name,r.name,"ramp",r.lat,r.lon));
+      const sponsors=sponsorList.filter(s=>s.active!==false).map(s=>mapResult(s.id,s.name,"sponsor",s.lat??s.latitude,s.lon??s.longitude,s.region));
+      return [...sponsors,...lakes,...ramps].filter(ok);
+    }
+    function searchPattern(query){
+      // Only literal alphanumeric name fragments enter Overpass QL. No user-supplied regex syntax.
+      return query.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").match(/[A-Za-z0-9]+/g)?.join(".*")||"";
+    }
+    function makeMapSearchQuery(query,category){
+      const pattern=searchPattern(query), box="35.7,-89.8,40.6,-81.3", clauses=[];
+      const add=(tag)=>clauses.push(`nwr["name"~"${pattern}",i]${tag}(${box});`);
+      if(category==="all"||category==="lake"){add('["natural"="water"]');add('["landuse"="reservoir"]');add('["water"~"^(lake|reservoir)$"]');}
+      if(category==="all"||category==="ramp"){add('["leisure"~"^(slipway|marina)$"]');add('["amenity"="boat_ramp"]');}
+      if(category==="all"||category==="town"){add('["place"~"^(city|town|village|hamlet)$"]');}
+      return '[out:json][timeout:18];('+clauses.join("")+');out center tags 30;';
+    }
+    async function searchMappedPlaces(query,category,signal){
+      const cacheKey=category+"|"+mapKey(query), saved=mapSearchCache.get(cacheKey);
+      if(saved&&Date.now()-saved.at<300000)return saved.results;
+      const resp=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"text/plain"},body:makeMapSearchQuery(query,category),signal});
+      if(!resp.ok)throw new Error("Map search service unavailable");
+      const data=await resp.json();
+      if(data.remark)throw new Error("Map search service busy");
+      const result=(data.elements||[]).map(e=>{
+        const t=e.tags||{}, type=t.leisure==="marina"?"marina":t.amenity==="boat_ramp"||t.leisure==="slipway"?"ramp":t.place?"town":"lake";
+        return mapResult(e.type+e.id,t.name,type,e.lat??e.center?.lat,e.lon??e.center?.lon,"OpenStreetMap");
+      }).filter(Boolean);
+      if(mapSearchCache.size>=40)mapSearchCache.delete(mapSearchCache.keys().next().value);
+      mapSearchCache.set(cacheKey,{at:Date.now(),results:result});
+      return result;
+    }
+    function renderMapResults(results,query,extra=""){
+      const list=document.getElementById("map-search-results"), status=document.getElementById("map-search-feedback");
+      list.replaceChildren();
+      const seen=new Set(), unique=results.filter(r=>{const k=mapKey(r.name)+"|"+r.lat.toFixed(3)+"|"+r.lon.toFixed(3);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,20);
+      status.textContent=(unique.length?`${unique.length} matching location${unique.length===1?"":"s"}.`:"No mapped matches found.")+(extra?" "+extra:"");
+      const findDirections=(r)=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(r.lat+","+r.lon);
+      for(const r of unique){
+        const item=document.createElement("div");item.className="map-search-result";
+        const info=document.createElement("div"), title=document.createElement("strong"), caption=document.createElement("small");
+        title.textContent=r.name;caption.textContent=mapTypeLabel(r.type)+(r.detail?" · "+r.detail:"");info.append(title,caption);
+        const actions=document.createElement("div");actions.className="map-result-actions";
+        const zoom=document.createElement("button");zoom.className="pill-btn primary";zoom.type="button";zoom.textContent="Show on map";
+        const dir=document.createElement("a");dir.className="pill-btn";dir.textContent="Directions";dir.href=findDirections(r);dir.target="_blank";dir.rel="noopener noreferrer";
+        zoom.addEventListener("click",()=>{
+          if(!map){status.textContent="Map unavailable. You can still open directions.";return;}
+          if(mapSearchLayer)mapSearchLayer.remove();
+          mapSearchLayer=L.layerGroup().addTo(map);
+          const popup=document.createElement("div"), heading=document.createElement("strong"), line=document.createElement("div"), link=document.createElement("a");
+          heading.textContent=r.name;line.textContent=mapTypeLabel(r.type);link.textContent="Directions";link.href=findDirections(r);link.target="_blank";link.rel="noopener noreferrer";popup.append(heading,line,link);
+          const pin=L.circleMarker([r.lat,r.lon],{radius:11,weight:3,color:"#fbbf24",fillColor:"#0ea5e9",fillOpacity:.95}).addTo(mapSearchLayer).bindPopup(popup);
+          map.setView([r.lat,r.lon],r.type==="lake"?12:r.type==="town"?13:15);pin.openPopup();
+          document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});
+          if(r.type==="sponsor")trackSponsorEvent(r.id,"map_pin");
+        });
+        if(r.type==="sponsor")dir.addEventListener("click",()=>trackSponsorEvent(r.id,"directions"));
+        actions.append(zoom,dir);item.append(info,actions);list.append(item);
+      }
+      if(!unique.length||extra){
+        const fallback=document.createElement("a");fallback.className="pill-btn";fallback.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query+" Kentucky");fallback.target="_blank";fallback.rel="noopener noreferrer";fallback.textContent="Search on Google Maps";list.append(fallback);
+      }
+    }
+    async function runMapSearch(){
+      const field=document.getElementById("map-query"),category=document.getElementById("map-search-type").value,status=document.getElementById("map-search-feedback"),button=document.getElementById("map-search-btn");
+      const query=field.value.trim();
+      if(searchPattern(query).replace(/\.\*/g,"").length<3){status.textContent="Enter at least three letters or numbers.";return;}
+      if(searchRequest)searchRequest.abort();
+      const local=localMapMatches(query,category);
+      if(category==="sponsor"){renderMapResults(local,query);return;}
+      const now=Date.now(),cacheKey=category+"|"+mapKey(query);
+      if(now-lastMapSearch<3000&&!mapSearchCache.has(cacheKey)){renderMapResults(local,query,"Please wait a few seconds before another map search.");return;}
+      const controller=new AbortController();searchRequest=controller;lastMapSearch=now;button.disabled=true;
+      status.textContent="Searching mapped locations…";
+      const timer=setTimeout(()=>controller.abort(),22000);
+      try{
+        const found=await searchMappedPlaces(query,category,controller.signal);
+        if(searchRequest===controller)renderMapResults([...local,...found],query);
+      }catch(e){
+        if(searchRequest===controller)renderMapResults(local,query,"Map data service is unavailable or busy. Try again later.");
+      }finally{
+        clearTimeout(timer);if(searchRequest===controller){searchRequest=null;button.disabled=false;}
+      }
+    }
+    function setupMapSearch(){
+      const form=document.getElementById("map-search-form");
+      form.addEventListener("submit",e=>{e.preventDefault();runMapSearch();});
+      document.getElementById("map-search-clear").addEventListener("click",()=>{
+        if(searchRequest)searchRequest.abort();searchRequest=null;document.getElementById("map-search-btn").disabled=false;
+        form.reset();document.getElementById("map-search-results").replaceChildren();document.getElementById("map-search-feedback").textContent="Search Kentucky and nearby waters.";
+        if(mapSearchLayer){mapSearchLayer.remove();mapSearchLayer=null;}
+      });
+      window.addEventListener("anchor-map-search",event=>{
+        document.getElementById("map-query").value=String(event.detail||"").slice(0,80);
+        document.getElementById("map-search-type").value="ramp";
+        document.getElementById("map-search-form").scrollIntoView({behavior:"smooth",block:"center"});
+        runMapSearch();
+      });
     }
 
    function setupMap() {
@@ -2090,6 +2226,7 @@ updatedLabel.textContent = `Updated: ${ts.toLocaleDateString("en-US")}`;
       setupChartMetricSelector();
       setupDisclaimerModal();
       setupLakeModal();
+      setupMapSearch();
 
       if (typeof L !== "undefined") {
         setupMap();
@@ -2172,6 +2309,7 @@ updatedLabel.textContent = `Updated: ${ts.toLocaleDateString("en-US")}`;
       if(d.kind==="Unpublished draft" || d.kind==="Published" || d.kind==="Featured"){
         const actions=el("div","tour-actions");
         const map=el("a","pill-btn","Find launch ramp");map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.ramp+", "+d.lake+", "+d.town);map.target="_blank";map.rel="noopener noreferrer";actions.append(map);
+        const onMap=el("button","pill-btn","Search ramp on map");onMap.type="button";onMap.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("anchor-map-search",{detail:d.ramp})));actions.append(onMap);
         if(d.url && /^https?:\/\//i.test(d.url)){
           const site=el("a","pill-btn","Event website");site.href=d.url;site.target="_blank";site.rel="noopener noreferrer";actions.append(site);
         }
