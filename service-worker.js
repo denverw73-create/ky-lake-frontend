@@ -1,43 +1,35 @@
-const CACHE_NAME = "lake-levels-v1";
-const CACHE_ASSETS = [
-  "lake_report_live.html",
-  "manifest.json",
-  "service-worker.js",
-  "icon-192.png",
-  "icon-512.png"
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CACHE_ASSETS))
-  );
+// Anchor Point public shell. API and cross-origin requests always use the network.
+const CACHE = "anchor-point-public-v2";
+self.addEventListener("install", event => {
+  event.waitUntil(self.skipWaiting());
 });
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
-  );
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key === "lake-levels-v1" || (key.startsWith("anchor-point-public-") && key !== CACHE)) {
+        await caches.delete(key);
+      }
+    }
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener("fetch", (event) => {
-  const url = event.request.url;
-
-  // Network-first for API
-  if (url.includes("/lakes") || url.includes("/refresh")) {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
-    return;
-  }
-
-  // Cache-first for shell
-  event.respondWith(
-    caches.match(event.request).then((resp) => resp || fetch(event.request))
-  );
+self.addEventListener("fetch", event => {
+  const req = event.request;
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  if (req.mode !== "navigate" && url.pathname !== "/manifest.json" && !url.pathname.startsWith("/icons/")) return;
+  if (req.mode === "navigate" && !["/", "/index.html"].includes(url.pathname)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const fresh = await fetch(req);
+      if (fresh.ok) await cache.put(req, fresh.clone());
+      return fresh;
+    } catch (error) {
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      if (req.mode === "navigate") return new Response("Anchor Point Fishing is offline. Reconnect for current information.", {status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
+      return Response.error();
+    }
+  })());
 });

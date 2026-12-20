@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta charset="UTF-8" />
-  <title>Anchor Point Fishing </title>
+  <title>Anchor Point Fishing | Kentucky Lake Levels &amp; Tournaments</title><meta name="description" content="Check Kentucky lake levels, weather, boat ramps and local fishing tournaments.">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- PWA -->
@@ -464,30 +464,58 @@
       font-weight: 950;
     }
     .tag.ok { background: rgba(34, 197, 94, 0.14); }
-    /* ② VISIT COUNTER STYLES */
-.visit-badge{
-  position: fixed;
-  right: 12px;
-  bottom: 12px;
-  z-index: 99999;
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
-  color: var(--text-main);
-  font-size: 0.78rem;
-  font-weight: 950;
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.45);
-  opacity: 0.92;
-}
 
-  </style>
+      /* Monetization preview additions */
+    .app-shell{max-width:1280px;padding:20px}
+    .app-header{margin-bottom:16px}.title-row{padding:8px 0 16px}
+    h1{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.035em}
+    .brand-mark{color:var(--accent);font-size:1.15em}
+    .ap-nav{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--border-subtle);padding:10px 0}
+    .ap-nav a{color:var(--text-main);text-decoration:none;border-radius:8px;padding:8px 12px;font-size:.9rem;font-weight:650}
+    .ap-nav a:hover,.ap-nav a:focus-visible{background:var(--accent-soft)}
+    .ap-nav .nav-ad{margin-left:auto;background:var(--accent-soft);color:var(--accent)}
+    .preview-notice{font-size:.78rem;color:var(--text-muted);padding:7px 10px;border:1px dashed var(--border-subtle);border-radius:8px}
+    .top-grid{grid-template-areas:"weather" "sponsor";gap:14px;margin-bottom:14px}
+    @media(min-width:980px){.top-grid{grid-template-areas:"weather sponsor";grid-template-columns:1fr 1fr}}
+    .main-grid{gap:14px}.card{padding:16px;border-radius:14px}
+    .card h2{font-size:1.12rem}.subtitle{font-size:.86rem}.section-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+    .section-head p{margin:5px 0}.search-label{display:flex;align-items:center;gap:8px;font-size:.83rem}
+    .search-label input,.inquiry input,.inquiry select,.inquiry textarea{background:var(--bg-main);border:1px solid var(--border-subtle);border-radius:9px;color:var(--text-main);padding:10px;font:inherit;box-sizing:border-box}
+    .search-label input{max-width:100%;width:190px}.table-wrapper{max-height:360px}.table-wrapper th,.table-wrapper td{font-size:.87rem;padding:9px}
+    .sponsor-cta{align-self:flex-start;margin-top:6px}.ap-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .ap-tile{border:1px solid var(--border-subtle);padding:18px;border-radius:12px;background:var(--bg-card-soft);display:flex;flex-direction:column;gap:10px}
+    .ap-tile h3,.inquiry h3{margin:0;font-size:1.04rem}.ap-tile p{margin:0;line-height:1.55;color:var(--text-muted);font-size:.93rem}.ap-tile .pill-btn{margin-top:auto;align-self:flex-start}
+    .ad-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:12px 0 22px}.ad-intro h2{font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:-.04em;margin:0 0 8px}.ad-intro p{max-width:650px;color:var(--text-muted);margin:0;line-height:1.5}
+    .ad-intro .eyeline{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--success);margin-bottom:8px}.ad-stat{border-left:2px solid var(--accent);padding-left:16px;display:flex;flex-direction:column;gap:4px}.ad-stat strong{font-size:1.5rem}.ad-stat span{color:var(--text-muted);font-size:.82rem}
+    .price{font-size:2rem;font-weight:800;letter-spacing:-.04em}.price span{font-size:.9rem;color:var(--text-muted);font-weight:500}
+    .plans ul{margin:0 0 8px;padding-left:18px;line-height:1.8;font-size:.9rem}.featured{border:1px solid var(--accent);background:var(--accent-soft)}.inquiry{padding-top:18px;border-top:1px solid var(--border-subtle);display:grid;gap:14px}.inquiry-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inquiry label{display:grid;gap:6px;font-size:.85rem;font-weight:600}.inquiry button{justify-self:start}.inquiry p{margin:0}
+    @media(max-width:640px){.app-shell{padding:10px}.ap-cards,.inquiry-fields{grid-template-columns:1fr}.ap-nav .nav-ad{margin-left:0}.card{padding:12px}.search-label{width:100%}.search-label input{flex:1;width:auto}.ad-stat{margin-top:8px}}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      
+    /* Tournament listings */
+    .tour-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .tour-head h2{font-size:1.3rem;margin-bottom:6px}.tour-head p{margin:0}
+    .tour-filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:16px}
+    .tour-filters label,.tour-form label{display:grid;gap:6px;font-size:.85rem;font-weight:650}
+    .tour-filters input,.tour-form input,.tour-form select,.tour-form textarea{width:100%;background:var(--bg-main);border:1px solid var(--border-subtle);border-radius:9px;color:var(--text-main);padding:11px;font:inherit;box-sizing:border-box}
+    .tour-list{display:grid;gap:12px}.tour-event{border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-card-soft);overflow:hidden;display:grid;grid-template-columns:105px 1fr}
+    .tour-date{padding:18px 10px;background:var(--accent-soft);display:flex;text-align:center;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px}
+    .tour-date .month{font-size:.85rem;font-weight:700;color:var(--accent);text-transform:uppercase}.tour-date .day{font-size:2.1rem;font-weight:850;line-height:1}.tour-date .year{font-size:.82rem;color:var(--text-muted)}
+    .tour-body{padding:16px;min-width:0}.tour-title{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.tour-title h3{margin:0;font-size:1.16rem;overflow-wrap:anywhere}
+    .tour-label{font-size:.75rem;font-weight:700;color:var(--accent);border:1px solid var(--border-subtle);border-radius:999px;padding:4px 8px}
+    .tour-place{font-size:1rem;font-weight:650;margin:0 0 5px;overflow-wrap:anywhere}.tour-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+    .tour-time{border:1px solid var(--border-subtle);padding:10px;border-radius:8px;background:var(--bg-main);min-width:0}.tour-time span{display:block;font-size:.78rem;color:var(--text-muted);margin-bottom:4px}.tour-time strong{font-size:1rem;white-space:nowrap}
+    .tour-meta{font-size:.86rem;color:var(--text-muted);margin:7px 0;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+    .tour-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tour-form{margin-top:20px;border-top:1px solid var(--border-subtle);padding-top:20px;display:grid;gap:14px;scroll-margin-top:15px}
+    .tour-form h3{font-size:1.15rem;margin:0}.tour-form p{margin:0}.tour-form .inquiry-fields{gap:12px}.tour-form .tour-submit{display:flex;gap:8px;flex-wrap:wrap}
+    .tour-empty{padding:18px;border:1px dashed var(--border-subtle);border-radius:10px;color:var(--text-muted)}
+    @media(max-width:640px){.tour-filters{grid-template-columns:1fr}.tour-event{grid-template-columns:65px 1fr}.tour-date{padding:15px 5px}.tour-date .day{font-size:1.65rem}.tour-body{padding:11px}.tour-details{grid-template-columns:1fr}.tour-time{display:flex;justify-content:space-between;align-items:center;gap:8px}.tour-time span{margin:0}.tour-head .pill-btn{width:100%;text-align:center;box-sizing:border-box}}
+</style>
 </head>
 
 <body>
   <body>
   <!-- ① VISIT COUNTER BADGE -->
-  <div id="visit-badge" class="visit-badge">Visits: —</div>
 
   <div class="app-shell">
 
@@ -504,6 +532,9 @@
           <span style="margin-top: 2px; font-size: 0.7rem">Units: ft, cfs, in</span>
         </div>
       </div>
+      <nav class="ap-nav" aria-label="Main navigation">
+        <a href="#lake-levels">Lake levels</a><a href="#tournaments">Tournaments</a><a href="#map-tools">Map &amp; GPS</a><a href="#regulations">Regulations</a><a href="#local-businesses">Businesses</a><a href="#gear">Gear guides</a><a class="nav-ad" href="#advertise">Advertise with us</a>
+      </nav>
     </header>
 
     <div class="top-grid">
@@ -544,68 +575,11 @@
         </div>
       </section>
 
-      <!-- Map -->
-      <section class="card card-soft area-map">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div>
-            <h2 style="margin:0;">Map & GPS</h2>
-            <div class="subtitle" id="map-status">GPS: idle</div>
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button id="gps-btn" class="pill-btn primary" type="button">Use GPS</button>
-            <button id="gps-stop-btn" class="pill-btn" type="button">Stop</button>
-            <button id="center-ky-btn" class="pill-btn" type="button">Center KY</button>
-
-            <label class="boat-toggle" style="margin-left:6px;">
-              <input type="checkbox" id="ramps-toggle" checked />
-              <span>Boat ramps</span>
-            </label>
-          </div>
-        </div>
-
-        <div style="margin-top:10px;">
-          <div id="map"></div>
-       <div class="map-legend">
-  <span><span class="dot user"></span>Your GPS</span>
-  <span><span class="dot sponsor"></span>Sponsors</span>
-  <span><span class="dot ramp"></span>Boat ramps </span>
-</div>
-
-
-        <div class="subtitle" style="margin-top:8px;">
-          Tip: Location needs HTTPS + permission. We only use GPS to show your position.
-        </div>
-      </section>
     </div>
-
     <main class="main-grid">
-      <!-- Fish Limits -->
-      <section class="card card-soft">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap;">
-          <div>
-            <h2 style="margin:0;">KY Fish Size & Creel Limits</h2>
-            <div class="subtitle" style="margin-top:4px;">
-              Statewide defaults (quick reference). Tap a lake row to view special regulations for that water.
-            </div>
-          </div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <label class="subtitle" for="fish-select" style="font-size:0.75rem;">Species</label>
-            <select id="fish-select"></select>
-            <a class="pill-btn" href="https://fw.ky.gov/Fish/Pages/Species-Sizes-and-Limits.aspx" target="_blank" rel="noopener">Official KY limits</a>
-            <a class="pill-btn" href="https://fw.ky.gov/Fish/Documents/fishingguide.pdf" target="_blank" rel="noopener">KY guide PDF</a>
-          </div>
-        </div>
-
-        <div id="fish-limits-panel" class="fish-grid"></div>
-
-        <div class="subtitle" style="margin-top:10px; font-size:0.75rem;">
-          Always verify special regs for the specific waterbody (KDFWR). If in doubt, release the fish.
-        </div>
-      </section>
-
       <!-- Lake table + chart -->
-      <section class="card">
+      <section class="card" id="lake-levels">
+<div class="section-head"><h2>Live lake levels</h2><label class="search-label">Find a lake <input type="search" id="lake-search" placeholder="Cave Run"></label></div>
         <div class="table-wrapper">
           <table>
             <thead>
@@ -650,6 +624,140 @@
           </div>
         </section>
       </section>
+      <section class="card" id="tournaments">
+        <div class="tour-head">
+          <div>
+            <h2>Local fishing tournaments</h2>
+            <p class="subtitle">Find upcoming events, launch ramps, registration, takeoff and weigh-in times.</p>
+          </div>
+          <a href="#tournament-form" class="pill-btn primary">List a tournament</a>
+        </div>
+        <div class="tour-filters">
+          <label>Search tournaments, lakes or ramps<input id="tournament-search" type="search" placeholder="e.g. Cave Run" autocomplete="off"></label>
+          <label>Events on or after<input id="tournament-date-filter" type="date"></label>
+        </div>
+        <p class="subtitle">Approved tournament information is supplied by organizers. Confirm details before traveling.</p>
+        <div id="tournament-list" class="tour-list" aria-live="polite"></div>
+        <form id="tournament-form" class="tour-form">
+          <div>
+            <h3>Submit a tournament for review</h3>
+            <p class="subtitle">Add your event details. Preview the announcement, then submit it for owner approval. Nothing is published automatically.</p>
+          </div>
+          <div class="inquiry-fields">
+            <label>Tournament name<input id="event-name" required maxlength="100" placeholder="Tournament or club name"></label>
+            <label>Lake<input id="event-lake" required maxlength="80" placeholder="e.g. Cave Run Lake"></label>
+            <label>Launch ramp / meeting location<input id="event-ramp" required maxlength="120" placeholder="Exact public ramp or marina name"></label>
+            <label>Town / state<input id="event-town" required maxlength="100" placeholder="e.g. Morehead, KY"></label>
+            <label>Event date<input id="event-date" type="date" required></label>
+            <label>Local time zone<select id="event-zone" required><option value="Eastern">Eastern time (ET)</option><option value="Central">Central time (CT)</option></select></label>
+            <label>Registration opens<input id="event-register" type="time" required></label>
+            <label>Takeoff / fishing starts<input id="event-start" type="time" required></label>
+            <label>Weigh-in begins<input id="event-weigh" type="time" required></label>
+            <label>Weigh-in location (if different)<input id="event-weigh-place" maxlength="120" placeholder="Same as launch ramp if left blank"></label>
+            <label>Species / tournament type<input id="event-species" maxlength="80" placeholder="e.g. Bass, crappie, kayak"></label>
+            <label>Entry fee<input id="event-fee" maxlength="80" placeholder="e.g. $50 per boat or free"></label>
+            <label>Organizer / club<input id="event-organizer" required maxlength="100" placeholder="Club or organizer name"></label>
+            <label>Organizer email (for review only)<input id="event-email" type="email" required maxlength="150" placeholder="organizer@example.com"></label>
+            <label>Public event website (optional)<input id="event-url" type="url" maxlength="500" placeholder="https://"></label>
+            <label>Public contact (optional)<input id="event-contact" maxlength="120" placeholder="Phone or email approved for listing"></label>
+          </div>
+          <label>Rules, payout, registration instructions or updates<textarea id="event-notes" maxlength="1200" rows="3" placeholder="Team size, check-in rules, entry deadline, cancellation policy…"></textarea></label>
+          <div class="tour-submit">
+            <button type="submit" class="pill-btn primary">Preview listing</button>
+            <button type="button" id="tournament-email" class="pill-btn">Submit for approval</button>
+          </div>
+          <p class="subtitle" id="tournament-feedback" role="status">Your event details are reviewed before publication. Your organizer email is kept private; public contact and event details may appear in approved listings.</p>
+        </form>
+      </section>
+      <!-- Map -->
+      <section class="card card-soft area-map" id="map-tools">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;">Map & GPS</h2>
+            <div class="subtitle" id="map-status">GPS: idle</div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="gps-btn" class="pill-btn primary" type="button">Use GPS</button>
+            <button id="gps-stop-btn" class="pill-btn" type="button">Stop</button>
+            <button id="center-ky-btn" class="pill-btn" type="button">Center KY</button>
+
+            <label class="boat-toggle" style="margin-left:6px;">
+              <input type="checkbox" id="ramps-toggle" checked />
+              <span>Boat ramps</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <div id="map"></div>
+       <div class="map-legend">
+  <span><span class="dot user"></span>Your GPS</span>
+  <span><span class="dot sponsor"></span>Sponsors</span>
+  <span><span class="dot ramp"></span>Boat ramps </span>
+</div>
+
+
+        <div class="subtitle" style="margin-top:8px;">
+          Tip: Location needs HTTPS + permission. We only use GPS to show your position.
+        </div>
+        </div>
+      </section>
+      <!-- Fish Limits -->
+      <section class="card card-soft" id="regulations">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;">KY Fish Size & Creel Limits</h2>
+            <div class="subtitle" style="margin-top:4px;">
+              Statewide defaults (quick reference). Tap a lake row to view special regulations for that water.
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <label class="subtitle" for="fish-select" style="font-size:0.75rem;">Species</label>
+            <select id="fish-select"></select>
+            <a class="pill-btn" href="https://fw.ky.gov/Fish/Pages/Species-Sizes-and-Limits.aspx" target="_blank" rel="noopener">Official KY limits</a>
+            <a class="pill-btn" href="https://fw.ky.gov/Fish/Documents/fishingguide.pdf" target="_blank" rel="noopener">KY guide PDF</a>
+          </div>
+        </div>
+
+        <div id="fish-limits-panel" class="fish-grid"></div>
+
+        <div class="subtitle" style="margin-top:10px; font-size:0.75rem;">
+          Always verify special regs for the specific waterbody (KDFWR). If in doubt, release the fish.
+        </div>
+      </section>
+
+<section id="local-businesses" class="card"><div class="section-head"><div><h2>Local fishing businesses</h2><p class="subtitle">Paid business listings</p></div><a href="#advertise" class="pill-btn">List your business</a></div><div id="business-directory" class="ap-cards"></div></section>
+<section id="gear" class="card">
+  <div class="section-head"><div><h2>Fishing gear guides</h2><p class="subtitle">Useful checklists before you head to the lake.</p></div></div>
+  <div class="ap-cards">
+    <article class="ap-tile"><h3>Muskie fishing</h3><p>Heavy rod, suitable reel, sturdy leader, large landing net and long-handled pliers.</p><a href="https://www.basspro.com/" target="_blank" rel="noopener noreferrer" class="pill-btn">Browse Bass Pro Shops</a></article>
+    <article class="ap-tile"><h3>Bass &amp; crappie</h3><p>Light or medium tackle, jigs, soft plastics, hooks and a spare spool of line.</p><a href="https://www.purefishing.com/" target="_blank" rel="noopener noreferrer" class="pill-btn">Browse Pure Fishing</a></article>
+    <article class="ap-tile"><h3>Boat prep</h3><p>Check required safety equipment, weather, navigation, lights, fuel and battery before departure.</p><a href="#map-tools" class="pill-btn">Check map and conditions</a></article>
+  </div>
+  <p class="subtitle">These retailer links are not affiliate links. Anchor Point does not earn commission from them.</p>
+</section>
+<section id="advertise" class="card advertise-section">
+  <div class="ad-intro"><div><p class="eyeline">Founding sponsor program</p><h2>Reach anglers before they hit the water.</h2><p>Promote your privately owned fishing business where visitors check lake conditions and plan their trips.</p></div><div class="ad-stat"><strong>From $19</strong><span>per month · Founding sponsor rates</span></div></div>
+  <div class="ap-cards plans">
+    <article class="ap-tile"><h3>Local Business</h3><div class="price">$19<span>/mo</span></div><ul><li>Business directory listing</li><li>Paid map marker</li><li>Website and contact link</li></ul><button class="pill-btn plan-select" data-plan="Local Business — $19/month">Select Local Business</button></article>
+    <article class="ap-tile featured"><h3>Lake Partner</h3><div class="price">$39<span>/mo</span></div><ul><li>Local Business features</li><li>Placement targeted to a lake</li><li>Business logo and links</li></ul><button class="pill-btn primary plan-select" data-plan="Lake Partner — $39/month">Select Lake Partner</button></article>
+    <article class="ap-tile"><h3>Premier</h3><div class="price">$79<span>/mo</span></div><ul><li>Homepage sponsor placement</li><li>Lake Partner features</li><li>Monthly performance report</li></ul><button class="pill-btn plan-select" data-plan="Premier — $79/month">Select Premier</button></article>
+  </div>
+  <p class="subtitle">Contact us to confirm available packages. Coverage and available placements will be confirmed before payment; traffic and customer sales are not guaranteed.</p>
+  <form id="sponsor-inquiry" class="inquiry">
+    <h3>Request sponsorship details</h3>
+    <div class="inquiry-fields">
+      <label>Business name<input id="business-name" required autocomplete="organization" placeholder="Your business"></label>
+      <label>Contact email<input id="business-email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>Preferred package<select id="business-plan"><option>Local Business — $19/month</option><option>Lake Partner — $39/month</option><option>Premier — $79/month</option><option>Not sure yet</option></select></label>
+      <label>Lake or service area<input id="business-area" placeholder="e.g. Cave Run Lake"></label>
+    </div>
+    <label>Tell us about your business<textarea id="business-note" rows="3" placeholder="Website, services or questions"></textarea></label>
+    <button class="pill-btn primary" type="submit">Request sponsorship</button>
+    <p class="subtitle" id="inquiry-feedback" role="status">Your contact email and inquiry are stored for the owner to respond. No payment or commitment is made.</p>
+  </form>
+</section>
     </main>
 
     <footer 
@@ -679,7 +787,7 @@
       </div>
 
       <div class="modal-body">
-        <div id="lake-modal-stats"></div>
+        <div id="lake-modal-stats"></div><div id="lake-sponsors" class="ap-cards"></div>
 
         <div class="modal-section">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -754,7 +862,7 @@
     // =========================
     // CONFIG
     // =========================
-    const BACKEND_URL = "https://api.anchorpointfishing.com";
+    const BACKEND_URL = location.hostname==="127.0.0.1" ? location.origin : (location.protocol==="file:" ? "http://127.0.0.1:8000" : "https://api.anchorpointfishing.com");
 
     const FAVORITES_KEY = "kyLakeFavorites";
     const LAST_DATA_KEY = "kyLakeLastData";
@@ -844,20 +952,6 @@
     function loadCachedLakeData() {
       return loadCachedJSON(LAST_DATA_KEY);
     }
-// ③ VISITS COUNTER FUNCTION
-async function updateVisitCounter() {
-  const el = document.getElementById("visit-badge");
-  if (!el) return;
-
-  try {
-    const resp = await fetch(`${BACKEND_URL}/visits`, { cache: "no-store" });
-    if (!resp.ok) throw new Error();
-    const data = await resp.json();
-    el.textContent = `Visits: ${Number(data.count).toLocaleString()}`;
-  } catch {
-    el.textContent = "Visits: —";
-  }
-}
 
     // =========================
     // RAMPS (OSM Overpass) + TOGGLE
@@ -1024,13 +1118,32 @@ out center tags;
         cacheJSON(SPONSORS_CACHE_KEY, { ts: nowIso(), sponsors: sponsorList });
         return;
       } catch (e) {
-        const cached = loadCachedJSON(SPONSORS_CACHE_KEY);
-        sponsorList = cached?.sponsors || [];
+        sponsorList = []; // Do not serve expired ads from a stale cache.
       }
     }
 
+    function sponsorTile(s){
+      const a=document.createElement("article");a.className="ap-tile";
+      const h=document.createElement("h3");h.textContent=s.name;
+      const b=document.createElement("p");b.textContent="Paid sponsor · "+(s.region||"");
+      a.append(h,b);
+      if(s.website){const url=new URL(s.website);if(["https:","http:"].includes(url.protocol)){const link=document.createElement("a");link.className="pill-btn";link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Website";link.addEventListener("click",()=>trackSponsorEvent(s.id,"website"));a.append(link);}}
+      return a;
+    }
+    function renderSponsorDirectory(){
+      const d=document.getElementById("business-directory");d.replaceChildren();
+      const eligible=sponsorList.filter(s=>["Directory / map","Lake page","Multiple placements"].includes(s.placement));
+      if(!eligible.length){d.textContent="No paid listings yet.";return;}
+      eligible.forEach(s=>{d.append(sponsorTile(s));trackSponsorEvent(s.id,"view");});
+    }
+    function renderLakeSponsors(lake){
+      const d=document.getElementById("lake-sponsors");d.replaceChildren();
+      const norm=x=>String(x||"").toLowerCase().replace(/lake/g,"").replace(/[^a-z0-9]/g,"");
+      const eligible=sponsorList.filter(s=>["Lake page","Multiple placements"].includes(s.placement)&&(s.lakes||[]).some(l=>norm(l)===norm(lake.project)));
+      eligible.forEach(s=>{d.append(sponsorTile(s));trackSponsorEvent(s.id,"view");});
+    }
     function pickSponsorForDisplay() {
-      const active = sponsorList.filter(s => s && s.active !== false);
+      const active = sponsorList.filter(s => s && s.active !== false && ["Homepage","Multiple placements"].includes(s.placement));
       if (!active.length) return null;
 
       const favs = getFavorites();
@@ -1051,7 +1164,10 @@ out center tags;
       }).catch(() => {});
     }
 
+    function escapeSponsorText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
     function renderSponsorCard(sponsor) {
+      if(sponsor && !["Homepage","Multiple placements"].includes(sponsor.placement)){ sponsor=null; }
+      if(sponsor){ sponsor={...sponsor,name:escapeSponsorText(sponsor.name),cta:escapeSponsorText(sponsor.cta),region:escapeSponsorText(sponsor.region),lakes:(sponsor.lakes||[]).map(escapeSponsorText)};}
       const el = document.getElementById("sponsor-content");
       if (!el) return;
 
@@ -1060,7 +1176,7 @@ out center tags;
           <div style="display:flex; flex-direction:column; gap:6px;">
             <div style="font-weight:1000; font-size:0.98rem;">Sponsor spot available</div>
             <div class="subtitle" style="font-size:0.82rem;">
-              Own a marina, bait shop, guide service, or campground? Reach local boaters here.
+              Own a fishing business? Reach local anglers. <a href="#advertise">View sponsorship packages.</a>
             </div>
           </div>
         `;
@@ -1107,14 +1223,14 @@ out center tags;
       if (sponsorLayer) sponsorLayer.remove();
       sponsorLayer = L.layerGroup().addTo(map);
 
-      const active = sponsorList.filter(s => s && s.active !== false);
+      const active = sponsorList.filter(s => s && s.active !== false && ["Directory / map","Lake page","Multiple placements"].includes(s.placement));
       active.forEach(s => {
         const lat = Number(s.lat ?? s.latitude);
         const lon = Number(s.lon ?? s.lng ?? s.longitude);
         if (!isFinite(lat) || !isFinite(lon)) return;
 
-        const name = safeText(s.name || "Sponsor");
-        const cta = safeText(s.cta || "");
+        const name = escapeSponsorText(s.name || "Sponsor");
+        const cta = escapeSponsorText(s.cta || "");
         const website = s.website ? `<div style="margin-top:6px;"><a href="${s.website}" target="_blank" rel="noopener">Website</a></div>` : "";
         const phone = s.phone ? `<div style="margin-top:6px;"><a href="tel:${safeText(s.phone).replace(/[^\d+]/g,"")}">Call</a></div>` : "";
         const dir = (s.directionsUrl || s.googleMapsUrl)
@@ -1628,6 +1744,7 @@ out center tags;
 
     function openLakeModal(lakeObj) {
       selectedLake = lakeObj;
+      renderLakeSponsors(lakeObj);
 
       const backdrop = document.getElementById("lake-modal-backdrop");
       const title = document.getElementById("lake-modal-title");
@@ -1855,7 +1972,7 @@ updatedLabel.textContent = `Updated: ${ts.toLocaleDateString("en-US")}`;
     // =========================
     function renderFloodChart(lakes) {
       const canvas = document.getElementById("floodChart");
-      if (!canvas) return;
+      if (!canvas || typeof Chart === "undefined") return;
       const ctx = canvas.getContext("2d");
 
       const metric = currentChartMetric;
@@ -1957,9 +2074,9 @@ updatedLabel.textContent = `Updated: ${ts.toLocaleDateString("en-US")}`;
     // =========================
     // SERVICE WORKER
     // =========================
-    if ("serviceWorker" in navigator) {
+    if (location.protocol === "https:" && "serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/service-worker.js").catch(() => {});
+        navigator.serviceWorker.register("/service-worker.js").then(reg => reg.update()).catch(() => {});
       });
     }
 
@@ -1974,20 +2091,133 @@ updatedLabel.textContent = `Updated: ${ts.toLocaleDateString("en-US")}`;
       setupDisclaimerModal();
       setupLakeModal();
 
-      setupMap();
-      setupRampsToggle();
-      setupAutoRampPins();
-      setupGpsButtons();
-
-      await loadSponsors();
-      renderSponsorCard(pickSponsorForDisplay());
-      updateSponsorPinsOnMap();
+      if (typeof L !== "undefined") {
+        setupMap();
+        setupRampsToggle();
+        setupAutoRampPins();
+        setupGpsButtons();
+      } else {
+        setMapStatus("Map service temporarily unavailable.");
+      }
 
       setupFishLimitsCard();
       loadLakes();
-      updateVisitCounter(); // ④ START COUNTER
+
+      await loadSponsors();
+      renderSponsorDirectory();
+      renderSponsorCard(pickSponsorForDisplay());
+      updateSponsorPinsOnMap();
+
+
 
     });
+  </script>
+  <script>
+  (() => {
+    "use strict";
+    const byId=id=>document.getElementById(id);
+    let published=[],draft=null;
+    const endpoint=location.hostname==="127.0.0.1"?location.origin:(location.protocol==="file:"?"http://127.0.0.1:8000":"https://api.anchorpointfishing.com");
+    async function request(path, payload){
+      const opts=payload?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}:{};
+      const r=await fetch(endpoint+path,opts);if(!r.ok){let e=await r.json().catch(()=>({}));throw Error(e.detail||"Request failed");}return r.json();
+    }
+    const clean=v=>String(v||"").trim();
+    const fmtTime=t=>{
+      if(!/^\d{2}:\d{2}$/.test(t)) return "Not listed";
+      const [h,m]=t.split(":").map(Number);
+      return (h%12||12)+":"+String(m).padStart(2,"0")+" "+(h<12?"AM":"PM");
+    };
+    const el=(tag,cls,value)=>{
+      const n=document.createElement(tag);
+      if(cls)n.className=cls;
+      if(value!==undefined)n.textContent=value;
+      return n;
+    };
+    function readForm(){
+      const keys=["name","lake","ramp","town","date","zone","register","start","weigh","weigh-place","species","fee","organizer","email","url","contact","notes"];
+      const d={}; keys.forEach(k=>d[k]=clean(byId("event-"+k).value));
+      d.weighPlace=d["weigh-place"]||"Same as launch ramp";
+      d.kind="Unpublished draft";
+      return d;
+    }
+    function validate(){
+      const form=byId("tournament-form"), url=byId("event-url"), weigh=byId("event-weigh"), start=byId("event-start");
+      url.setCustomValidity(""); weigh.setCustomValidity(""); start.setCustomValidity("");
+      if(url.value && !/^https?:\/\//i.test(url.value)) url.setCustomValidity("Enter a public HTTP or HTTPS website.");
+      if(start.value && byId("event-register").value && start.value<byId("event-register").value) start.setCustomValidity("Takeoff must be after registration opens for a same-day event.");
+      if(weigh.value && start.value && weigh.value<start.value) weigh.setCustomValidity("Weigh-in must be after takeoff for a same-day event.");
+      return form.reportValidity();
+    }
+    function eventCard(d){
+      const item=el("article","tour-event");
+      const date=el("div","tour-date");
+      const parsed=new Date(d.date+"T12:00:00");
+      date.append(el("span","month",parsed.toLocaleDateString("en-US",{month:"short"})),
+                  el("span","day",String(parsed.getDate())),
+                  el("span","year",String(parsed.getFullYear())));
+      const body=el("div","tour-body"), title=el("div","tour-title");
+      title.append(el("h3","",d.name),el("span","tour-label",d.kind));
+      body.append(title,el("p","tour-place",d.lake+" · "+d.ramp),el("p","tour-meta",d.town+" · "+d.zone+" time"));
+      const times=el("div","tour-details");
+      [["Registration",d.register],["Takeoff",d.start],["Weigh-in",d.weigh]].forEach(([label,value])=>{
+        const t=el("div","tour-time");t.append(el("span","",label),el("strong","",fmtTime(value)));times.append(t);
+      });
+      body.append(times);
+      body.append(el("p","tour-meta","Weigh-in location: "+d.weighPlace));
+      const facts=[d.species,d.fee,d.organizer?"Hosted by "+d.organizer:""].filter(Boolean);
+      if(facts.length)body.append(el("p","tour-meta",facts.join(" · ")));
+      if(d.notes)body.append(el("p","tour-meta",d.notes));
+      if(d.contact)body.append(el("p","tour-meta","Public contact: "+d.contact));
+      if(d.kind==="Unpublished draft" || d.kind==="Published" || d.kind==="Featured"){
+        const actions=el("div","tour-actions");
+        const map=el("a","pill-btn","Find launch ramp");map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.ramp+", "+d.lake+", "+d.town);map.target="_blank";map.rel="noopener noreferrer";actions.append(map);
+        if(d.url && /^https?:\/\//i.test(d.url)){
+          const site=el("a","pill-btn","Event website");site.href=d.url;site.target="_blank";site.rel="noopener noreferrer";actions.append(site);
+        }
+        if(d.kind==="Unpublished draft"){const discard=el("button","pill-btn","Remove preview");discard.type="button";discard.addEventListener("click",()=>{draft=null;render();byId("tournament-feedback").textContent="Preview removed. Your form entries remain available.";});actions.append(discard);}
+        body.append(actions);
+      }
+      item.append(date,body);return item;
+    }
+    function render(){
+      const list=byId("tournament-list"), search=clean(byId("tournament-search").value).toLowerCase(), date=byId("tournament-date-filter").value;
+      const rows=(draft?[draft,...published]:published).filter(d=>
+        (!search || [d.name,d.lake,d.ramp,d.town,d.organizer,d.species].join(" ").toLowerCase().includes(search)) &&
+        (!date || d.date>=date)).sort((a,b)=>Number(b.kind==="Featured")-Number(a.kind==="Featured")||a.date.localeCompare(b.date));
+      list.replaceChildren();
+      if(!rows.length)list.append(el("div","tour-empty","No approved tournaments match these filters."));
+      rows.forEach(d=>list.append(eventCard(d)));
+    }
+    function init(){
+      const form=byId("tournament-form");
+      byId("tournament-search").addEventListener("input",render);
+      byId("tournament-date-filter").addEventListener("change",render);
+      ["event-url","event-start","event-weigh","event-register"].forEach(id=>byId(id).addEventListener("input",()=>{
+        byId("event-url").setCustomValidity("");byId("event-start").setCustomValidity("");byId("event-weigh").setCustomValidity("");
+      }));
+      form.addEventListener("submit",e=>{
+        e.preventDefault();if(!validate())return;
+        draft=readForm();byId("tournament-search").value="";byId("tournament-date-filter").value="";render();
+        byId("tournament-feedback").textContent="Unpublished draft added above. Your organizer email is not shown on the listing.";
+        byId("tournament-list").scrollIntoView({block:"start",behavior:"smooth"});
+      });
+      byId("tournament-email").addEventListener("click",async()=>{
+        if(!validate())return;const d=readForm(), button=byId("tournament-email");
+        button.disabled=true;
+        try{await request("/business/submissions",d);draft=null;render();byId("tournament-feedback").textContent="Submitted! Your event is awaiting owner approval.";form.reset();}
+        catch(e){byId("tournament-feedback").textContent="Submission failed: "+e.message;}finally{button.disabled=false;}
+
+      });render();
+      request("/business/tournaments").then(rows=>{published=rows.map(d=>({...d,kind:d.featured?"Featured":"Published"}));render();}).catch(()=>{byId("tournament-list").textContent="Tournament listings are temporarily unavailable.";});
+      const sendView=section=>request("/business/pageview",{section}).catch(()=>{});
+      sendView("dashboard");document.querySelectorAll(".ap-nav a").forEach(a=>a.addEventListener("click",()=>sendView(a.hash.slice(1)==="local-businesses"?"advertise":a.hash.slice(1))));
+      document.getElementById("lake-search").addEventListener("input",e=>document.querySelectorAll("#lakes-body tr.clickable-row").forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().replace(/[^a-z0-9]/g,"").includes(e.target.value.toLowerCase().replace(/[^a-z0-9]/g,""))));
+      document.querySelectorAll(".plan-select").forEach(b=>b.addEventListener("click",()=>{byId("business-plan").value=b.dataset.plan;byId("sponsor-inquiry").scrollIntoView();}));
+      byId("sponsor-inquiry").addEventListener("submit",async e=>{e.preventDefault();const val=id=>byId(id).value.trim();try{await request("/business/inquiries",{name:val("business-name"),email:val("business-email"),package:val("business-plan"),area:val("business-area"),notes:val("business-note")});byId("inquiry-feedback").textContent="Inquiry received!";e.target.reset();}catch(err){byId("inquiry-feedback").textContent="Inquiry failed: "+err.message;}});
+    }
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  })();
   </script>
 </body>
 </html>
