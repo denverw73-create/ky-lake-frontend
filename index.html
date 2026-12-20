@@ -468,6 +468,11 @@
     .app-header{margin-bottom:16px}.title-row{padding:8px 0 16px}
     h1{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.035em}
     .brand-mark{color:var(--accent);font-size:1.15em}
+    .ap-brand{display:flex;align-items:center;gap:13px;min-width:0;max-width:100%}
+    .ap-brand-icon{display:block;width:64px;height:64px;flex:0 0 64px;border-radius:13px;object-fit:contain;background:#fff}
+    .ap-brand-copy{min-width:0}
+    @media(max-width:640px){.ap-brand{gap:10px}.ap-brand-icon{width:46px;height:46px;flex-basis:46px;border-radius:10px}.ap-brand h1{font-size:clamp(1.15rem,5vw,1.5rem)}}
+
     .ap-nav{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--border-subtle);padding:10px 0}
     .ap-nav a{color:var(--text-main);text-decoration:none;border-radius:8px;padding:8px 12px;font-size:.9rem;font-weight:650}
     .ap-nav a:hover,.ap-nav a:focus-visible{background:var(--accent-soft)}
@@ -530,9 +535,12 @@
   <div class="app-shell">
     <header class="app-header">
       <div class="title-row">
-        <div>
-          <h1>Anchor Point Fishing</h1>
-          <div class="subtitle">Live levels, maps, sponsors, and fish regs for KY waters</div>
+        <div class="ap-brand">
+          <img class="ap-brand-icon" src="ap-anchor-v2-180.png" width="64" height="64" alt="" decoding="async">
+          <div class="ap-brand-copy">
+            <h1>Anchor Point Fishing</h1>
+            <div class="subtitle">Live levels, maps, sponsors, and fish regs for KY waters</div>
+          </div>
         </div>
         <div class="status-pill">
           <strong id="updated-label">Updated: —</strong>
